@@ -14,7 +14,16 @@ function localedURLs() {
 	let links = document.head.querySelectorAll<HTMLAnchorElement>('link[rel="alternate"][hreflang]');
 	links.forEach(link => {
 		let locale = link.getAttribute("hreflang") as Locales;
-		urls.set(locale, link.href);
+		// In development, replace the production URL with current origin
+		let url = link.href;
+		if (import.meta.env.DEV) {
+			try {
+				url = new URL(new URL(link.href).pathname, window.location.origin).href;
+			} catch {
+				url = link.href;
+			}
+		}
+		urls.set(locale, url);
 	});
 }
 

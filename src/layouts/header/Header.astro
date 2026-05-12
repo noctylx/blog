@@ -48,7 +48,10 @@ const route = Astro.url.pathname;
 </style>
 
 <header class="sticky top-0 flex items-center justify-between pt-3 pb-1 mb-4 bg-background z-150 sm:static sm:mb-12">
-	<a href={getRelativeLocaleUrl(locale)} class="text-lg sm:text-2xl font-bold">{title}</a>
+	<a href={getRelativeLocaleUrl(locale)} class="inline-flex items-center gap-2 text-lg sm:text-2xl font-bold">
+			<img src="/avatar.png" alt="Avatar" class="w-8 h-8 rounded-full object-cover" />
+			{title}
+		</a>
 
 	<button id="sidebar-open" aria-label="Open Sidebar" class="sm:hidden"><Icon name="lucide--align-justify" /></button>
 	<div id="sidebar-overlay" aria-hidden="true" class="sm:hidden fixed top-0 inset-s-0 w-screen h-screen transition-[background-color]"></div>
