@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { cancel, confirm, intro, isCancel, log, multiselect, note, outro, select, spinner, text } from "@clack/prompts";
-import { DateTime } from "luxon";
+import { Temporal } from "temporal-polyfill";
 import i18nit from "$i18n";
 import config, { monolocale } from "../site.config";
 
@@ -48,12 +48,13 @@ const CANCEL_MESSAGE = t("new.cancel");
 		// Exit if user cancels the selection
 		isCancel(locale) && (cancel(CANCEL_MESSAGE), process.exit(0));
 
-		// Note: Locale is used as filename, not directory
+		// Update path based on selected locale
+		path = join(path, locale);
 	}
 
 	// Generate timestamp in ISO format with timezone
 	let content = "";
-	const timestamp = DateTime.now().toFormat("yyyy-MM-dd HH:mm:ssZZ");
+	const timestamp = Temporal.Now.zonedDateTimeISO().toString({ smallestUnit: "second", timeZoneName: "never" }).replace("T", " ");
 
 	// Generate frontmatter metadata based on content type
 	const information: any = {};
@@ -62,16 +63,8 @@ const CANCEL_MESSAGE = t("new.cancel");
 		information.timestamp = timestamp;
 
 		content += i18nit(locale, "script")("new.preface.start");
-		// Generate directory name from timestamp (e.g., 1970-01-01-00-00-00/)
-		const dirname = timestamp.substring(0, 19).replace(/[\s:]/g, "-");
-
-		if (monolocale) {
-			// Monolocale: preface/timestamp.md
-			path = join(path, `${dirname}.md`);
-		} else {
-			// Multilingual: preface/timestamp/locale.md
-			path = join(path, dirname, `${locale}.md`);
-		}
+		// Generate filename from timestamp (e.g., 1970-01-01-00-00-00.md)
+		path = join(path, `${timestamp.substring(0, 19).replace(/[\s:]/g, "-")}.md`);
 	} else {
 		// Note and Jotting require additional metadata
 		content += i18nit(locale, "script")("new.article.start");
@@ -107,7 +100,7 @@ const CANCEL_MESSAGE = t("new.cancel");
 			message: t("new.step.id.name"),
 			placeholder: t("new.step.id.placeholder"),
 			initialValue: id,
-			validate: value => (value === slugify(value) ? undefined : t("new.step.id.validate"))
+			validate: value => (value && value === slugify(value) ? undefined : t("new.step.id.validate"))
 		});
 
 		// Exit if user cancels the input
@@ -188,24 +181,12 @@ const CANCEL_MESSAGE = t("new.cancel");
 		isCancel(folder) && (cancel(CANCEL_MESSAGE), process.exit(0));
 
 		// Set file path based on selected structure
-		if (monolocale) {
-			// Monolocale structure (no locale directories)
-			if (folder === "folder") {
-				// Folder structure: content-type/ID/index.md
-				path = join(path, id, "index.md");
-			} else {
-				// Flat structure: content-type/ID.md
-				path = join(path, `${id}.md`);
-			}
+		if (folder === "folder") {
+			// Folder structure: content-type/locale/ID/index.md
+			path = join(path, id, "index.md");
 		} else {
-			// Multilingual structure (article directories with locale filenames)
-			if (folder === "folder") {
-				// Folder structure: content-type/ID/locale/index.md
-				path = join(path, id, locale, "index.md");
-			} else {
-				// Flat structure: content-type/ID/locale.md
-				path = join(path, id, `${locale}.md`);
-			}
+			// Flat structure: content-type/locale/ID.md
+			path = join(path, `${id}.md`);
 		}
 	}
 

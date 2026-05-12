@@ -1,26 +1,17 @@
 <script lang="ts">
-import { getRelativeLocaleUrl } from "astro:i18n";
 import type { Snippet } from "svelte";
 import { fade } from "svelte/transition";
 import i18nit from "$i18n";
 
-let {
-	locale,
-	sensitive: initialSensitive = false,
-	back,
-	children
-}: { locale: string; sensitive: boolean; back: string; children: Snippet } = $props();
+let { locale, sensitive = false, back, children }: { locale: string; sensitive: boolean; back: string; children: Snippet } = $props();
 
 const t = i18nit(locale);
 
-// Create local state from prop to allow mutation
-let sensitive = $state(initialSensitive);
-
-$effect(() => {
-	if (!sensitive && typeof window !== "undefined" && typeof window.zoom === "function") {
-		window.zoom();
-	}
-});
+if (sensitive) {
+	$effect(() => {
+		if (!sensitive) window.zoom();
+	});
+}
 </script>
 
 {#if sensitive}
@@ -34,7 +25,7 @@ $effect(() => {
 			<button class="font-bold text-background bg-red-500 py-1 px-2 rounded-md" onclick={() => (sensitive = false)}>
 				{t("sensitive.continue")}
 			</button>
-			<a href={getRelativeLocaleUrl(locale, back)} class="flex items-center font-bold text-background bg-secondary py-1 px-2 rounded-md">
+			<a href={back} class="flex items-center font-bold text-background bg-secondary py-1 px-2 rounded-md">
 				{t("sensitive.back")}
 			</a>
 		</div>

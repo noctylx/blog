@@ -22,7 +22,7 @@
 > - `main` ブランチ✅：静的ビルド、任意の静的ホスティングプラットフォームにデプロイ可能。
 > - `cloudflare` ブランチ：内蔵コメントシステムを有効にし、Cloudflare のみでデプロイ可能。
 
-🎬 **ライブデモ**：[Vercel](https://thought-lite.vercel.app/ja/)
+🎬 **ライブデモ**：[Vercel](https://thought-lite.vercel.app/ja)
 
 ## ✨ 機能
 
@@ -62,15 +62,11 @@ pnpm dev
 
 ## 🔧 設定
 
-サイト設定および国際化（i18n）設定をカスタマイズするには、以下のファイルを変更してください：
+テーマ関連の構成については、次のドキュメントを参照してください：
 
-- `.env`
-- `astro.config.ts`
-- `site.config.ts`
-
-基本設定については[サイト設定ガイド](src/content/note/ja/configuration.md)を参照してください。
-
-国際化設定については[国際化設定ガイド](src/content/note/ja/internationalization.md)を参照してください。
+- [Astro 設定リファレンス](https://docs.astro.build/ja/reference/configuration-reference/)
+- [サイト設定ガイド](https://thought-lite.vercel.app/ja/note/configuration)
+- [国際化設定ガイド](https://thought-lite.vercel.app/ja/note/internationalization)
 
 ## 💻 コマンド
 
@@ -117,7 +113,7 @@ pnpm install
 - `preface` - 序文、第一印象としてサイトのホームページに表示
 - `information` - 情報、各種説明的なコンテンツを含む
 
-詳細は[コンテンツ作成ガイド](src/content/note/ja/content.md)を参照してください。
+詳細は[コンテンツ作成ガイド](https://thought-lite.vercel.app/ja/note/content)を参照してください。
 
 ## 🤝 貢献
 
@@ -126,7 +122,8 @@ pnpm install
 - プロジェクトの宣伝や他のユーザーの支援
 - [Issues](https://github.com/tuyuritio/astro-theme-thought-lite/issues) の報告や新機能の提案
 - ドキュメントの改善や国際化（i18n）の支援
-- コード貢献の提出 - 詳細は[コード貢献ガイド](CONTRIBUTING.md)を参照してください
+- コード貢献の提出
+- 詳細は[コード貢献ガイド](CONTRIBUTING.md)を参照してください
 
 ## 🙏 謝辞
 
@@ -140,7 +137,6 @@ pnpm install
 - **フォント** - [Google Fonts](https://fonts.google.com/) | [ZeoSeven Fonts](https://fonts.zeoseven.com/)
 - **画像ビューア** - [Medium Zoom](https://github.com/francoischalifour/medium-zoom)
 - **SPA トランジション** - [Swup](https://swup.js.org/)
-- **時間処理** - [Luxon](https://moment.github.io/luxon/)
 - **コード品質** - [Biome](https://biomejs.dev/)
 - **静的デプロイ** - [Vercel](https://vercel.com/)
 
@@ -148,7 +144,7 @@ pnpm install
 
 - [Astro Sphere](https://github.com/markhorn-dev/astro-sphere)
 - [astro-vitesse](https://github.com/adrian-ub/astro-vitesse)
-- [Miniblog](https://github.com/nicholasdly/miniblog)
+- [Miniblog v1](https://github.com/nicholasdly/miniblog/tree/v1)
 - [AstroPaper with I18n](https://github.com/yousef8/astro-paper-i18n)
 
 ## 📜 ライセンス

@@ -1,4 +1,4 @@
-import siteConfig from "./src/utils/config";
+import siteConfig from "./src/lib/config";
 
 const config = siteConfig({
 	title: "Noctyl's Blog",
@@ -13,9 +13,18 @@ const config = siteConfig({
 		type: "CC BY-NC-ND 4.0",
 		year: "2025"
 	},
+	timezone: "Asia/Shanghai",
 	i18n: {
 		locales: ["en", "zh-cn", "ja"],
 		defaultLocale: "zh-cn"
+	},
+	pagination: {
+		note: 10,
+		jotting: 24
+	},
+	heatmap: {
+		unit: "day",
+		weeks: 20
 	},
 	feed: {
 		section: "*",
