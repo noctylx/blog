@@ -1,0 +1,22 @@
+---
+import Site from "../layouts/Site.astro";
+import Filters from "../components/Filters.astro";
+import Entry from "../components/Entry.astro";
+import { formatDate, getPosts } from "../lib/posts";
+
+const posts = await getPosts();
+const years = Map.groupBy(posts, post => formatDate(post.data.date).slice(0, 4));
+---
+<Site title="文章归档" current="/archive">
+  <div class="section-head archive-head">
+    <h1>文章归档</h1>
+    <Filters posts={posts} />
+  </div>
+  {Array.from(years, ([year, entries]) => (
+    <section class="year">
+      <h2>{year}</h2>
+      <div>{entries.map(post => <Entry post={post} />)}</div>
+    </section>
+  ))}
+  {!posts.length && <p class="empty">这里还没有文章。</p>}
+</Site>

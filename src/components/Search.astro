@@ -1,0 +1,93 @@
+---
+import Icon from "./Icon.astro";
+---
+<button class="search-trigger" aria-label="搜索文章" aria-keyshortcuts="Meta+k Control+k" aria-haspopup="dialog" hidden>
+  <Icon name="search" />
+  <span>搜索</span>
+  <kbd>Ctrl K</kbd>
+</button>
+<dialog aria-label="搜索文章" id="search">
+  <form method="dialog">
+    <Icon name="search" />
+    <input type="text" inputmode="search" enterkeyhint="search" placeholder="搜索文章、标签和正文" autocomplete="off" aria-label="关键词" autofocus />
+    <button type="button" aria-label="关闭搜索"><Icon name="close" /></button>
+  </form>
+  <p role="status"></p>
+  <div class="matches"></div>
+  <a class="browse" href="/archive">浏览全部文章 →</a>
+</dialog>
+<script>
+  import type { SearchEntry } from "../pages/search.json";
+
+  const trigger = document.querySelector<HTMLButtonElement>(".search-trigger")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#search")!;
+  const field = dialog.querySelector("input")!;
+  const status = dialog.querySelector("p")!;
+  const results = dialog.querySelector(".matches")!;
+  let index: SearchEntry[] | undefined;
+
+  function showResults() {
+    if (!index) return;
+    const keywords = field.value.trim().toLowerCase().split(/\s+/);
+    const matches = index.filter(post => keywords.every(word => post.text.includes(word)));
+    status.textContent = matches.length ? `找到 ${matches.length} 篇文章` : "没有找到文章，试试其他关键词。";
+    results.replaceChildren();
+    for (const post of matches) {
+      const link = document.createElement("a");
+      link.href = post.href;
+      const date = document.createElement("span");
+      date.textContent = post.date;
+      link.append(date, document.createTextNode(post.title));
+      results.append(link);
+    }
+    results.scrollTop = 0;
+  }
+
+  async function search() {
+    if (dialog.open) return;
+    dialog.showModal();
+    field.select();
+    if (!index) {
+      status.textContent = "正在加载文章…";
+      try {
+        const response = await fetch("/search.json");
+        if (!response.ok) throw new Error(String(response.status));
+        index = await response.json();
+      } catch {
+        status.textContent = "搜索暂时不可用，可以先浏览归档。";
+        return;
+      }
+    }
+    showResults();
+  }
+
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) trigger.querySelector("kbd")!.textContent = "⌘ K";
+  trigger.hidden = false;
+  trigger.addEventListener("click", search);
+  field.addEventListener("input", showResults);
+  dialog.addEventListener("keydown", event => {
+    // In a search field, Escape otherwise clears just the query.
+    if (event.key === "Escape" && !event.isComposing) {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+  dialog.querySelector("button")!.addEventListener("click", () => dialog.close());
+  dialog.querySelector("form")!.addEventListener("submit", event => {
+    event.preventDefault();
+    results.querySelector("a")?.click();
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const { left, top, bottom, right } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+      dialog.close();
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      search();
+    }
+  });
+</script>

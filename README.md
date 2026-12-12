@@ -1,152 +1,55 @@
-# ThoughtLite
+# noctyl 的博客
 
-<div align="center">
-    <p>
-        <img alt="ThoughtLite Light Mode Preview" src=".github/assets/preview-light.webp">
-        <img alt="ThoughtLite Dark Mode Preview" src=".github/assets/preview-dark.webp">
-    </p>
-    <p>
-        <a href="https://github.com/tuyuritio/astro-theme-thought-lite/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/tuyuritio/astro-theme-thought-lite"></a>
-        <a href="https://raw.githubusercontent.com/tuyuritio/astro-theme-thought-lite/refs/heads/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/tuyuritio/astro-theme-thought-lite"></a>
-        <a href="https://deepwiki.com/tuyuritio/astro-theme-thought-lite"><img alt="Ask DeepWiki" src="https://deepwiki.com/badge.svg"></a>
-    </p>
-    <p>A modern <a href="https://astro.build/">Astro</a> theme, focused on content creation 🌟</p>
-    <p>
-        <small><ins>English</ins></small>
-        <small><a href="README.zh-cn.md">简体中文</a></small>
-        <small><a href="README.ja.md">日本語</a></small>
-    </p>
-</div>
+[博客](https://blog.noctylx.top/) · [文章归档](https://blog.noctylx.top/archive) · [Atom 订阅](https://blog.noctylx.top/feed.xml)
 
-> [!NOTE]
-> - `main` branch✅: Static build, can be deployed on any static hosting platform.
-> - `cloudflare` branch: Enables built-in comment system, only deployable on Cloudflare.
+这是 noctyl 的个人博客。用 Astro 将中文 Markdown 生成静态网页，使用「信标」设计语言。正文、归档和订阅都由同一份文章生成。全文搜索在打开搜索框时加载站内索引。
 
-🎬 **Live Demo**: [Vercel](https://thought-lite.vercel.app)
+## 本地运行
 
-## ✨ Features
-
-- [x] **Responsive Design** - Adaptive for mobile, tablet, and desktop.
-- [x] **Light / Dark Mode** - Auto-follows system preference with manual toggle support.
-- [x] **CSR Dynamic Content Filtering** - List filtering and pagination via History API.
-- [x] **i18n Support** - Extensible multilingual support, also works perfectly in monolingual mode.
-- [x] **Sitemap & Feed Subscription** - Automated generation of Sitemap and Atom Feed.
-- [x] **OpenGraph Support** - Built-in Open Graph meta tags for optimized social media sharing.
-
-## ⚡️ Quick Start
-
-### Using Astro Command
-
-Run the following command:
+使用 Node.js 22.12 或以上和 `package.json` 指定的 pnpm 版本。
 
 ```sh
-pnpm create astro --template tuyuritio/astro-theme-thought-lite
-
-# Follow the interactive prompts to create the project
-
-cd <your-project-name>
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-### Using Template
-
-1. [Use this template](https://github.com/new?template_name=astro-theme-thought-lite&template_owner=tuyuritio) to create a new repository or [fork](https://github.com/tuyuritio/astro-theme-thought-lite/fork) this repository.
-2. Run the following commands:
+## 写作
 
 ```sh
-git clone <your-repo-url>
-cd <your-repo-name>
-pnpm install
-pnpm dev
+pnpm new first-post "第一篇文章"
 ```
 
-## 🔧 Configuration
+这会新建 `src/content/posts/first-post.md`，默认是草稿。同名文件会保留。也可以直接在该目录添加 Markdown 文件。
 
-Related theme configuration can be found in the following documents:
+```markdown
+---
+title: 第一篇文章
+date: 2026-12-13T09:00:00+08:00
+category: 开发
+tags: [TypeScript, Agent]
+draft: true
+---
 
-- [Astro Configuration Reference](https://docs.astro.build/en/reference/configuration-reference/)
-- [Site Configuration Guide](https://thought-lite.vercel.app/note/configuration)
-- [Internationalization Configuration Guide](https://thought-lite.vercel.app/note/internationalization)
+在这里写正文。
+```
 
-## 💻 Commands
+- `title` 和 `date` 必填。日期按上海时区展示。文件名用小写英文、数字或中文，单词间用连字符。文章地址由文件名生成，如 `/posts/first-post`。已发布的开篇保留 `/preface`。
+- `category` 默认为随笔。可加 `description` 和 `tags`。文章有三个及以上二级标题时会生成目录。
+- 开发模式可预览 `draft: true` 的草稿。设成 `false` 或移除 `draft` 后进入下一次构建。日期用于排序，未来日期也会发布。下划线开头的文件始终跳过。
+- 首页列出最近六篇，归档按年份排列，多个分类时可以筛选。`⌘ K` 或 `Ctrl K` 可搜索标题、标签和正文。订阅提供最近二十篇全文。
 
-The theme provides the following commonly used commands:
-
-| Command | Action |
-| --- | --- |
-| `pnpm install` | Install project dependencies |
-| `pnpm update` | Update project dependencies |
-| `pnpm new` | Create a new content file |
-| `pnpm dev` | Start the local development server (default: `http://localhost:4321`) |
-| `pnpm check` | Run Astro type checking |
-| `pnpm build` | Build the production version |
-| `pnpm preview` | Preview the built site |
-| `pnpm format` | Format code |
-| `pnpm lint` | Lint code |
-
-## 🚀 Deployment
-
-The current branch can be fully static built and deployed on any static hosting platform.
-
-For deployment methods on various platforms, refer to the [Astro Official Deployment Guide](https://docs.astro.build/en/guides/deploy/).
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/tuyuritio/astro-theme-thought-lite&project-name=astro-blog-thought-lite&repository-name=astro-blog-thought-lite&teamSlug=tuyuritios-projects)
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/integration/start/deploy?repository=https://github.com/tuyuritio/astro-theme-thought-lite)
-
-## 🔄 Updates
-
-Run the following commands to sync upstream updates:
+## 构建与预览
 
 ```sh
-git remote add theme https://github.com/tuyuritio/astro-theme-thought-lite.git
-git fetch theme
-git merge theme/main    # Add `--allow-unrelated-histories` flag for first update
-pnpm install
+pnpm check
+pnpm build
+pnpm preview
 ```
 
-## ✍️ Content Creation
+将 `dist/` 作为静态站点的发布目录。站点地址、作者和联系方式在 `site.config.ts`。旧 `/note`、`/jotting` 与英日文页面通过 `astro.config.ts` 跳转，原 `/en/feed.xml` 与 `/ja/feed.xml` 提供同一份中文订阅。
 
-Content creation is centralized in the `src/content` directory, mainly including:
+## 设计与来源
 
-- `note` - Focused on carefully crafted and detailed long-form works
-- `jotting` - Lightweight and immediate content recording
-- `preface` - Displayed on the homepage as the first impression
-- `information` - Containing various descriptive content
+`public/signal/` 使用 `design` 仓库的信标 v0.1 样式与动效快照。本站的 `fonts.css` 只加载拉丁字体，中文由 `@fontsource-variable/noto-serif-sc` 随站点分片提供。更新设计时保留这项差异，站点专属布局在 `src/styles/blog.css`。字体许可随附在 `public/signal/fonts/`。
 
-For details, refer to the [Content Creation Guide](https://thought-lite.vercel.app/note/content).
-
-## 🤝 Contributing
-
-All kinds of contributions are welcome and appreciated!
-
-- Help promote the project or assist other users
-- Report [issues](https://github.com/tuyuritio/astro-theme-thought-lite/issues) or suggest new features
-- Improve documentation or help with internationalization (i18n)
-- Submit code contributions
-- See [Contribution Guide](CONTRIBUTING.md) for more information
-
-## 🙏 Acknowledgments
-
-### Tech Stack
-
-- **Core Framework** - [Astro](https://astro.build/)
-- **Core Language** - [TypeScript](https://www.typescriptlang.org/)
-- **UI Components** - [Svelte](https://svelte.dev/)
-- **CSS Engine** - [Tailwind CSS](https://tailwindcss.com/)
-- **Icons** - [Iconify](https://iconify.design/)
-- **Fonts** - [Google Fonts](https://fonts.google.com/) | [ZeoSeven Fonts](https://fonts.zeoseven.com/)
-- **Image Viewer** - [Medium Zoom](https://github.com/francoischalifour/medium-zoom)
-- **SPA Transitions** - [Swup](https://swup.js.org/)
-- **Code Quality** - [Biome](https://biomejs.dev/)
-- **Static Deployment** - [Vercel](https://vercel.com/)
-
-### Inspiration
-
-- [Astro Sphere](https://github.com/markhorn-dev/astro-sphere)
-- [astro-vitesse](https://github.com/adrian-ub/astro-vitesse)
-- [Miniblog v1](https://github.com/nicholasdly/miniblog/tree/v1)
-- [AstroPaper with I18n](https://github.com/yousef8/astro-paper-i18n)
-
-## 📜 License
-
-This project is licensed under [GPLv3](LICENSE), allowing free modification and distribution, but the original copyright notice must be retained.
+本仓库最初基于 [TuyuriTio 的 ThoughtLite](https://github.com/tuyuritio/astro-theme-thought-lite)，现已重写页面和发布流程。代码沿用 [GPL-3.0](LICENSE)，原创文章采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。

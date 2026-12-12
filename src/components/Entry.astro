@@ -1,0 +1,20 @@
+---
+import { excerpt, formatDate, postPath, type Post } from "../lib/posts";
+
+interface Props {
+  post: Post;
+  summary?: boolean;
+}
+const { post, summary } = Astro.props;
+const { title, date, category, draft } = post.data;
+const description = summary ? excerpt(post) : "";
+---
+<a class="signal-entry" href={postPath(post)} data-category={category}>
+  <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  <strong>
+    {draft && <span class="draft">草稿</span>}
+    {title}
+    {description && <span class="summary">{description}</span>}
+  </strong>
+  <small>{category}</small>
+</a>

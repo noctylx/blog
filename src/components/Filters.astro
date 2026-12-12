@@ -1,0 +1,42 @@
+---
+import type { Post } from "../lib/posts";
+interface Props {
+  posts: Post[];
+}
+const categories = [...new Set(Astro.props.posts.map(post => post.data.category))];
+---
+{categories.length > 1 && (
+  <div class="filters" role="group" aria-label="按分类筛选文章" hidden>
+    <button type="button" aria-pressed="true" data-filter="">全部</button>
+    {categories.map(category => (
+      <button type="button" aria-pressed="false" data-filter={category}>{category}</button>
+    ))}
+  </div>
+)}
+<script>
+  const filters = document.querySelector<HTMLElement>(".filters");
+  if (filters) {
+    filters.hidden = false;
+    const buttons = filters.querySelectorAll<HTMLButtonElement>("button");
+    const entries = document.querySelectorAll<HTMLElement>("[data-category]");
+    const groups = document.querySelectorAll<HTMLElement>(".year");
+    const url = new URL(location.href);
+    function select(button: HTMLButtonElement) {
+      const category = button.dataset.filter;
+      for (const option of buttons) option.setAttribute("aria-pressed", String(button === option));
+      for (const entry of entries) entry.hidden = Boolean(category && entry.dataset.category !== category);
+      for (const group of groups) group.hidden = !group.querySelector("[data-category]:not([hidden])");
+    }
+    const selected = Array.from(buttons).find(button => button.dataset.filter === url.searchParams.get("category"));
+    if (selected) select(selected);
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        select(button);
+        const category = button.dataset.filter;
+        if (category) url.searchParams.set("category", category);
+        else url.searchParams.delete("category");
+        history.replaceState(history.state, "", url);
+      });
+    }
+  }
+</script>

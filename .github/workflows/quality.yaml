@@ -1,23 +1,22 @@
-name: Code quality
+name: Check blog
 
-on:
-  pull_request:
+on: pull_request
+
+permissions:
+  contents: read
 
 jobs:
-  quality:
+  check:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-
-      - name: Setup Biome
-        uses: biomejs/setup-biome@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
         with:
-          version: latest
-
-      - name: Run Biome
-        run: biome ci
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
