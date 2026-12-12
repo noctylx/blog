@@ -176,6 +176,13 @@ main { flex: 1; }
 .neighbors .newer { margin-left: auto; text-align: right; }
 .about h1 { display: flex; align-items: center; gap: 1.25rem; }
 .about .portrait { width: 1.65em; height: auto; }
+.about .contact { display: inline-block; max-width: 100%; line-height: 1.4; }
+.about .contact .icon {
+  width: .95em;
+  height: .95em;
+  margin-inline-end: .25em;
+  vertical-align: -.15em;
+}
 .site-footer {
   justify-content: space-between;
   flex-wrap: wrap;
