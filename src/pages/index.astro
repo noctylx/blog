@@ -2,7 +2,6 @@
 import Site from "../layouts/Site.astro";
 import Entry from "../components/Entry.astro";
 import Filters from "../components/Filters.astro";
-import Icon from "../components/Icon.astro";
 import { site } from "../../site.config";
 import { getPosts } from "../lib/posts";
 
@@ -15,15 +14,9 @@ const hasFilters = new Set(recent.map(post => post.data.category)).size > 1;
       <img class="portrait" src="/avatar.webp" alt="" width="71" height="71" />
       <span class="signal-wordmark">noctyl<span class="signal-x" aria-hidden="true">x</span></span>
     </h1>
-    <p>我是全栈工程师，也是 AI Agent 开发工程师。<br />主要用 TypeScript，在这里写技术文章和随笔。</p>
-    <div class="contacts">
-      <a href={site.github}>GitHub <Icon name="external" /></a>
-      <a href={`mailto:${site.email}`}><Icon name="mail" /> 给我写信</a>
-      <button class="motion" aria-controls="wire" hidden>
-        <Icon name="pause" /><Icon name="play" /><span>暂停动效</span>
-      </button>
-    </div>
-    <signal-wire id="wire" aria-hidden="true" paused></signal-wire>
+    <p class="roles">全栈开发 <span>·</span> <span lang="en">Agent</span> 开发</p>
+    <p>{site.stack}</p>
+    <signal-wire id="wire" aria-hidden="true"></signal-wire>
   </section>
   <section aria-labelledby="latest">
     <div class="section-head">
@@ -35,22 +28,4 @@ const hasFilters = new Set(recent.map(post => post.data.category)).size > 1;
     {hasFilters && <a class="all below" href="/archive">全部文章 →</a>}
   </section>
   <script is:inline defer src="/signal/wire.js"></script>
-  <script>
-    const wire = document.querySelector("#wire")!;
-    const motion = document.querySelector<HTMLButtonElement>(".motion")!;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let pausedByUser = false;
-    function updateMotion() {
-      motion.hidden = reduced.matches || !wire.querySelector("canvas");
-      wire.toggleAttribute("paused", pausedByUser || motion.hidden);
-      motion.toggleAttribute("data-paused", pausedByUser);
-      motion.querySelector("span")!.textContent = pausedByUser ? "播放动效" : "暂停动效";
-    }
-    motion.addEventListener("click", () => {
-      pausedByUser = !pausedByUser;
-      updateMotion();
-    });
-    reduced.addEventListener("change", updateMotion);
-    customElements.whenDefined("signal-wire").then(updateMotion);
-  </script>
 </Site>

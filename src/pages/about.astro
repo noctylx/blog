@@ -1,14 +1,11 @@
 ---
 import Site from "../layouts/Site.astro";
-import Icon from "../components/Icon.astro";
 import { site } from "../../site.config";
 ---
 <Site title="关于" current="/about">
   <article class="reading signal-prose about">
-    <h1><img class="portrait" src="/avatar.webp" alt="" width="71" height="71" />你好，我是 noctyl</h1>
-    <p>我是一名全栈工程师，也是 AI Agent 开发工程师。平时主要用 TypeScript 写前端、后端服务和 Agent 工具。</p>
-    <p>2025 年 12 月 14 日，我在这里写下了<a href="/preface">第一条随笔</a>。技术文章和日常记录都可以在<a href="/archive">归档</a>里找到。</p>
-    <h2>联系我</h2>
-    <p>我的代码放在 <a class="contact" href={site.github}><Icon name="github" />GitHub</a>。想聊聊文章里的细节，欢迎写信到 <a class="contact" href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a>。</p>
+    <h1><img class="portrait" src="/avatar.webp" alt="" width="71" height="71" />你好，我是 noctyl。</h1>
+    <p>我做全栈和 Agent 开发。{site.stack}</p>
+    <p>2025 年 12 月 14 日，我写下了<a href="/preface">第一篇随笔</a>。技术文章和日常记录都收在<a href="/archive">归档</a>里。</p>
   </article>
 </Site>

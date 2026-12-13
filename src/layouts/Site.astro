@@ -56,6 +56,7 @@ const year = new Date().toLocaleString("en", { year: "numeric", timeZone: site.t
             <a href={link.href} aria-current={current === link.href ? "page" : undefined}>{link.label}</a>
           ))}
         </nav>
+        <a class="github" href={site.github} aria-label="noctyl 的 GitHub 主页"><Icon name="github" /></a>
         <Search />
       </header>
       <main id="main" tabindex="-1">
@@ -63,6 +64,7 @@ const year = new Date().toLocaleString("en", { year: "numeric", timeZone: site.t
       </main>
       <footer class="site-footer">
         <div>© 2025–{year} noctyl <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a></div>
+        <a class="contact" href={`mailto:${site.email}`}><Icon name="mail" />联系我</a>
         <div>
           <a href="/policy">站点政策</a>
           <a href={`${site.github}/blog`}>源码 <Icon name="external" /></a>

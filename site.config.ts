@@ -1,3 +1,5 @@
+const stack = "主要用 TypeScript，也写 C++、Python 和 Go。";
+
 export const site = {
   name: "noctyl",
   handle: "@noctylx",
@@ -5,6 +7,7 @@ export const site = {
   github: "https://github.com/noctylx",
   email: "noctylx@outlook.com",
   title: "noctyl 的博客",
-  description: "全栈工程师、AI Agent 开发工程师。主要使用 TypeScript，在这里写技术文章和日常随笔。",
+  stack,
+  description: `我做全栈和 Agent 开发。${stack}开发心得和日常都记在这里。`,
   timezone: "Asia/Shanghai",
 };
