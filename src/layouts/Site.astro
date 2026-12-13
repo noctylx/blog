@@ -1,6 +1,6 @@
 ---
-import "@fontsource-variable/noto-serif-sc";
 import "../styles/blog.css";
+import { ClientRouter } from "astro:transitions";
 import Search from "../components/Search.astro";
 import Icon from "../components/Icon.astro";
 import { site } from "../../site.config";
@@ -31,6 +31,10 @@ const year = new Date().toLocaleString("en", { year: "numeric", timeZone: site.t
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#f8f8f4" />
+    <link rel="preload" href="/signal/fonts/stix.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/signal/fonts/plex.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/signal/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="reading-fonts" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content={published ? "article" : "website"} />
     <meta property="og:title" content={fullTitle} />
@@ -41,15 +45,19 @@ const year = new Date().toLocaleString("en", { year: "numeric", timeZone: site.t
     <link rel="icon" href="/signal/mark.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/atom+xml" title={site.title} href="/feed.xml" />
     <link rel="stylesheet" href="/signal/signal.css" />
+    <script is:inline defer src="/signal/wire.js"></script>
+    <ClientRouter fallback="swap" />
+    <script src="../scripts/fonts.ts"></script>
     <title>{fullTitle}</title>
   </head>
   <body class="signal">
     <a class="skip" href="#main">跳到正文</a>
     <div class="signal-page">
       <header class="masthead">
-        <a class="brand" href="/" aria-label="noctyl 的博客首页">
+        <a class="brand" transition:persist="brand" href={site.homepage} aria-label="noctyl 的个人主页" title="个人主页">
           <img class="signal-mark" src="/signal/mark.svg" width="36" height="36" alt="" />
           <span>{site.handle}</span>
+          <Icon name="external" />
         </a>
         <nav class="signal-nav" aria-label="站内导航">
           {nav.map(link => (
@@ -68,7 +76,7 @@ const year = new Date().toLocaleString("en", { year: "numeric", timeZone: site.t
         <div>
           <a href="/policy">站点政策</a>
           <a href={`${site.github}/blog`}>源码 <Icon name="external" /></a>
-          <a href="/feed.xml" aria-label="订阅 Atom Feed"><Icon name="feed" /> 订阅</a>
+          <a href="/feed.xml" data-astro-reload data-astro-prefetch="false" aria-label="订阅 Atom Feed"><Icon name="feed" /> 订阅</a>
         </div>
       </footer>
     </div>

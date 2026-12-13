@@ -14,8 +14,9 @@ const categories = [...new Set(Astro.props.posts.map(post => post.data.category)
   </div>
 )}
 <script>
-  const filters = document.querySelector<HTMLElement>(".filters");
-  if (filters) {
+  document.addEventListener("astro:page-load", () => {
+    const filters = document.querySelector<HTMLElement>(".filters");
+    if (!filters) return;
     filters.hidden = false;
     const buttons = filters.querySelectorAll<HTMLButtonElement>("button");
     const entries = document.querySelectorAll<HTMLElement>("[data-category]");
@@ -38,5 +39,5 @@ const categories = [...new Set(Astro.props.posts.map(post => post.data.category)
         history.replaceState(history.state, "", url);
       });
     }
-  }
+  });
 </script>

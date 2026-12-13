@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
     title: site.title,
     description: site.description,
     language: "zh-CN",
-    author: { name: site.name, link: site.github },
+    author: { name: site.name, link: site.homepage },
     feedLinks: { atom: new URL("/feed.xml", site.url).href },
     updated: posts[0]?.data.date,
     copyright: "CC BY-NC-ND 4.0 © noctyl",

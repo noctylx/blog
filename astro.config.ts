@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { site } from "./site.config";
+import { readingFonts } from "./scripts/reading-fonts";
 
 // Keep existing bookmarks working after moving to one Chinese publication.
 const redirects: Record<string, string> = { "/note": "/archive", "/jotting": "/archive" };
@@ -14,7 +15,7 @@ export default defineConfig({
   site: site.url,
   trailingSlash: "never",
   redirects,
-  integrations: [sitemap({
+  integrations: [readingFonts, sitemap({
     filter: url => !(new URL(url).pathname in redirects) && !url.endsWith("/404"),
   })],
   markdown: { shikiConfig: { theme: "github-light" } },

@@ -2,19 +2,19 @@
   font-family: "Signal STIX";
   src: url("fonts/stix.woff2") format("woff2");
   font-weight: 400 700;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
   font-family: "Signal Geist";
   src: url("fonts/geist.woff2") format("woff2");
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
   font-family: "Signal Plex";
   src: url("fonts/plex.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }

@@ -48,8 +48,10 @@ const sections = headings.filter(heading => heading.depth === 2);
     </nav>
   </article>
   <script>
-    for (const area of document.querySelectorAll<HTMLElement>(".signal-prose pre, .signal-prose table")) {
-      area.tabIndex = 0;
-    }
+    document.addEventListener("astro:page-load", () => {
+      for (const area of document.querySelectorAll<HTMLElement>(".signal-prose pre, .signal-prose table")) {
+        area.tabIndex = 0;
+      }
+    });
   </script>
 </Site>

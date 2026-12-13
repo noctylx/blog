@@ -27,5 +27,4 @@ const hasFilters = new Set(recent.map(post => post.data.category)).size > 1;
     {!recent.length && <p class="empty">这里还没有文章。</p>}
     {hasFilters && <a class="all below" href="/archive">全部文章 →</a>}
   </section>
-  <script is:inline defer src="/signal/wire.js"></script>
 </Site>

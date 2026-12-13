@@ -1,12 +1,12 @@
 ---
 import Icon from "./Icon.astro";
 ---
-<button class="search-trigger" aria-label="搜索文章" aria-keyshortcuts="Meta+k Control+k" aria-haspopup="dialog" hidden>
+<button class="search-trigger" transition:persist="search-trigger" aria-label="搜索文章" aria-keyshortcuts="Meta+k Control+k" aria-haspopup="dialog" hidden>
   <Icon name="search" />
   <span>搜索</span>
   <kbd>Ctrl K</kbd>
 </button>
-<dialog aria-label="搜索文章" id="search">
+<dialog aria-label="搜索文章" id="search" transition:persist="search-dialog">
   <form method="dialog">
     <Icon name="search" />
     <input type="text" inputmode="search" enterkeyhint="search" placeholder="搜索文章、标签和正文" autocomplete="off" aria-label="关键词" autofocus />
@@ -64,6 +64,7 @@ import Icon from "./Icon.astro";
   if (/Mac|iPhone|iPad/.test(navigator.platform)) trigger.querySelector("kbd")!.textContent = "⌘ K";
   trigger.hidden = false;
   trigger.addEventListener("click", search);
+  document.addEventListener("astro:before-preparation", () => dialog.close());
   field.addEventListener("input", showResults);
   dialog.addEventListener("keydown", event => {
     // In a search field, Escape otherwise clears just the query.

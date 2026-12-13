@@ -3,6 +3,7 @@ const stack = "主要用 TypeScript，也写 C++、Python 和 Go。";
 export const site = {
   name: "noctyl",
   handle: "@noctylx",
+  homepage: "https://www.noctylx.top/",
   url: "https://blog.noctylx.top/",
   github: "https://github.com/noctylx",
   email: "noctylx@outlook.com",

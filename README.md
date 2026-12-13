@@ -1,6 +1,6 @@
 # noctyl 的博客
 
-[博客](https://blog.noctylx.top/) · [文章归档](https://blog.noctylx.top/archive) · [Atom 订阅](https://blog.noctylx.top/feed.xml)
+[主页](https://www.noctylx.top/) · [博客](https://blog.noctylx.top/) · [文章归档](https://blog.noctylx.top/archive) · [Atom 订阅](https://blog.noctylx.top/feed.xml)
 
 这是 noctyl 的个人博客。用 Astro 将中文 Markdown 生成静态网页，使用「信标」设计语言。正文、归档和订阅都由同一份文章生成。全文搜索在打开搜索框时加载站内索引。
 
@@ -50,6 +50,10 @@ pnpm preview
 
 ## 设计与来源
 
-`public/signal/` 使用 `design` 仓库的信标 v0.1 样式与动效快照。本站的 `fonts.css` 只加载拉丁字体，中文由 `@fontsource-variable/noto-serif-sc` 随站点分片提供。更新设计时保留这项差异，站点专属布局在 `src/styles/blog.css`。字体许可随附在 `public/signal/fonts/`。
+`public/signal/` 使用 `design` 仓库的信标 v0.1 样式与动效快照。更新设计时保留博客专用的 `fonts.css`。站点专属布局在 `src/styles/blog.css`，字体许可在 `public/signal/fonts/`。
+
+`pnpm build` 会根据实际发布的 HTML，从本地 `@fontsource-variable/noto-serif-sc` 自动生成中文可变字体分片。首页用字单独切片，正文按相同的 Unicode 范围共享其余分片。写文章只需修改 Markdown。开发模式直接使用 Fontsource，检查加载性能请用 `pnpm build` 和 `pnpm preview`。
+
+进入页面时优先加载首屏字体，空闲时按站内链接分批预取，省流量模式和慢速网络跳过预取。Astro 的 `ClientRouter` 复用已加载的字体。切换页面时，缺少的分片最多等待 160 毫秒，超时后这一页使用系统衬线字体。
 
 本仓库最初基于 [TuyuriTio 的 ThoughtLite](https://github.com/tuyuritio/astro-theme-thought-lite)，现已重写页面和发布流程。代码沿用 [GPL-3.0](LICENSE)，原创文章采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。
